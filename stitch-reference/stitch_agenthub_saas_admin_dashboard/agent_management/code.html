@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Management — AgentHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E293B',
+        'accent': '#2563EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#182D63',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#191B23',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#7D2D00',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#191B23',
+        'dark-surface-container-low': '#1D1F27',
+        'dark-surface-container': '#282A32',
+        'dark-surface-container-high': '#32343D',
+        'dark-surface-container-highest': '#434655',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#282A32',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#32343D',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#191B23',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar border-r border-sidebar-active" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-sidebar-active">
+        <div class="w-8 h-8 rounded bg-accent text-on-sidebar flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+            <circle cx="9.5" cy="10.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.5" cy="10.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <path d="M9 15h6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">AgentHub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex-1 p-gutter-md flex flex-col gap-1">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">group</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">User Management</span>
+        </a>
+        <a href="../agent-management/AgentManagement.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">smart_toy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Management</span>
+        </a>
+        <a href="../skills/Skills.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">extension</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills</span>
+        </a>
+        <a href="../agent-rentals/AgentRentals.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Rentals</span>
+        </a>
+        <a href="../error-logs/ErrorLogs.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md">error</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Error Logs</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">3</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-sidebar-active">
+        <div class="px-3 py-2 rounded bg-sidebar-active/60 flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Cluster Health</span>
+          <span class="inline-flex items-center gap-1.5 text-on-sidebar">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">99.98%</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-headline-md">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Agent Management</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md">dark_mode</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Alex Mercer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspect deployed AI agents, expand assigned skill sets, and configure runtime system prompts.</p>
+          <button type="button" onclick="openConfigureModal(&#39;SQL Query Optimizer&#39;, &#39;Elena Rostova&#39;, &#39;Active&#39;, &#39;You are an enterprise PostgreSQL query optimization agent. Always inspect EXPLAIN ANALYZE output before recommending B-tree or GIN indexes. Never propose destructive DDL statements without explicit admin confirmation.&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Configure Agent</span>
+          </button>
+        </div>
+
+        <!-- Agent Cards Grid -->
+        <section aria-label="Registered AI agents" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Agent Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md relative">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SQL Query Optimizer</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner: Elena Rostova</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                <button type="button" onclick="toggleAgentMenu(&#39;agent-menu-1&#39;)" aria-label="Actions for SQL Query Optimizer" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">more_vert</span>
+                </button>
+              </div>
+            </header>
+
+            <div id="agent-menu-1" class="hidden absolute right-4 top-14 z-30 w-44 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1">
+              <button type="button" onclick="openConfigureModal(&#39;SQL Query Optimizer&#39;, &#39;Elena Rostova&#39;, &#39;Active&#39;, &#39;You are an enterprise PostgreSQL query optimization agent. Always inspect EXPLAIN ANALYZE output before recommending B-tree or GIN indexes. Never propose destructive DDL statements without explicit admin confirmation.&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-md">tune</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Configure</span>
+              </button>
+              <button type="button" onclick="openDeleteAgent(&#39;SQL Query Optimizer&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Delete</span>
+              </button>
+            </div>
+
+            <!-- Collapsible Skills Section (Collapsed by Default) -->
+            <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+              <button type="button" onclick="toggleSkills(&#39;skills-1&#39;, this)" aria-expanded="false" class="w-full flex items-center justify-between text-left">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Assigned Skills (3)</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">expand_more</span>
+              </button>
+              <ul id="skills-1" class="hidden mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-1.5">
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Postgres Explain</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Index Advisor</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Schema Diff</li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">38 active rentals</span>
+              <button type="button" onclick="openConfigureModal(&#39;SQL Query Optimizer&#39;, &#39;Elena Rostova&#39;, &#39;Active&#39;, &#39;You are an enterprise PostgreSQL query optimization agent. Always inspect EXPLAIN ANALYZE output before recommending B-tree or GIN indexes. Never propose destructive DDL statements without explicit admin confirmation.&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Configure</button>
+            </footer>
+          </article>
+
+          <!-- Agent Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md relative">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Contract Redliner</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner: Marcus Vance</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                <button type="button" onclick="toggleAgentMenu(&#39;agent-menu-2&#39;)" aria-label="Actions for Contract Redliner" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">more_vert</span>
+                </button>
+              </div>
+            </header>
+
+            <div id="agent-menu-2" class="hidden absolute right-4 top-14 z-30 w-44 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1">
+              <button type="button" onclick="openConfigureModal(&#39;Contract Redliner&#39;, &#39;Marcus Vance&#39;, &#39;Active&#39;, &#39;You are a commercial legal review agent. Extract indemnity, liability cap, and termination clauses from uploaded MSAs and flag non-standard deviations against company playbooks.&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-md">tune</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Configure</span>
+              </button>
+              <button type="button" onclick="openDeleteAgent(&#39;Contract Redliner&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Delete</span>
+              </button>
+            </div>
+
+            <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+              <button type="button" onclick="toggleSkills(&#39;skills-2&#39;, this)" aria-expanded="false" class="w-full flex items-center justify-between text-left">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Assigned Skills (3)</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">expand_more</span>
+              </button>
+              <ul id="skills-2" class="hidden mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-1.5">
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Clause Extractor</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Risk Scorer</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">PDF Redline</li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">24 active rentals</span>
+              <button type="button" onclick="openConfigureModal(&#39;Contract Redliner&#39;, &#39;Marcus Vance&#39;, &#39;Active&#39;, &#39;You are a commercial legal review agent. Extract indemnity, liability cap, and termination clauses from uploaded MSAs and flag non-standard deviations against company playbooks.&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Configure</button>
+            </footer>
+          </article>
+
+          <!-- Agent Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md relative">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Incident Triage Bot</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner: Devon Kestrel</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="px-2.5 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Failing</span>
+                <button type="button" onclick="toggleAgentMenu(&#39;agent-menu-3&#39;)" aria-label="Actions for Incident Triage Bot" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">more_vert</span>
+                </button>
+              </div>
+            </header>
+
+            <div id="agent-menu-3" class="hidden absolute right-4 top-14 z-30 w-44 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1">
+              <button type="button" onclick="openConfigureModal(&#39;Incident Triage Bot&#39;, &#39;Devon Kestrel&#39;, &#39;Failing&#39;, &#39;You are an SRE incident triage agent. Correlate incoming PagerDuty alerts with recent deployment logs, classify severity P1-P4, and post concise root-cause hypotheses.&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-md">tune</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Configure</span>
+              </button>
+              <button type="button" onclick="openDeleteAgent(&#39;Incident Triage Bot&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Delete</span>
+              </button>
+            </div>
+
+            <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+              <button type="button" onclick="toggleSkills(&#39;skills-3&#39;, this)" aria-expanded="false" class="w-full flex items-center justify-between text-left">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Assigned Skills (2)</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">expand_more</span>
+              </button>
+              <ul id="skills-3" class="hidden mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-1.5">
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">PagerDuty Webhook</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Log Correlator</li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12 active rentals</span>
+              <button type="button" onclick="openConfigureModal(&#39;Incident Triage Bot&#39;, &#39;Devon Kestrel&#39;, &#39;Failing&#39;, &#39;You are an SRE incident triage agent. Correlate incoming PagerDuty alerts with recent deployment logs, classify severity P1-P4, and post concise root-cause hypotheses.&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Configure</button>
+            </footer>
+          </article>
+
+          <!-- Agent Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md relative">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Research Assistant</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner: Priya Nair</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" class="px-2.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Inactive</span>
+                <button type="button" onclick="toggleAgentMenu(&#39;agent-menu-4&#39;)" aria-label="Actions for Research Assistant" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">more_vert</span>
+                </button>
+              </div>
+            </header>
+
+            <div id="agent-menu-4" class="hidden absolute right-4 top-14 z-30 w-44 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1">
+              <button type="button" onclick="openConfigureModal(&#39;Research Assistant&#39;, &#39;Priya Nair&#39;, &#39;Inactive&#39;, &#39;You are an enterprise market and clinical literature research assistant. Synthesize verified sources, cite document sections inline, and avoid speculative claims.&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-title-md">tune</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Configure</span>
+              </button>
+              <button type="button" onclick="openDeleteAgent(&#39;Research Assistant&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-error-container dark:hover:bg-dark-error-container text-light-error dark:text-dark-error">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Delete</span>
+              </button>
+            </div>
+
+            <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-3">
+              <button type="button" onclick="toggleSkills(&#39;skills-4&#39;, this)" aria-expanded="false" class="w-full flex items-center justify-between text-left">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Assigned Skills (2)</span>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant">expand_more</span>
+              </button>
+              <ul id="skills-4" class="hidden mt-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap gap-1.5">
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Clause Extractor</li>
+                <li data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Document Summarizer</li>
+              </ul>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 active rentals</span>
+              <button type="button" onclick="openConfigureModal(&#39;Research Assistant&#39;, &#39;Priya Nair&#39;, &#39;Inactive&#39;, &#39;You are an enterprise market and clinical literature research assistant. Synthesize verified sources, cite document sections inline, and avoid speculative claims.&#39;)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Configure</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Configure Agent Modal -->
+  <dialog id="configure-agent-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="configure-modal-title" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-0 w-full max-w-2xl backdrop:bg-sidebar/60">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-start justify-between">
+      <div>
+        <h2 id="configure-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Configure Agent</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updated instructions apply to all new rental invocations.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;configure-agent-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Agent name</span>
+          <p id="cfg-agent-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">SQL Query Optimizer</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner</span>
+          <p id="cfg-agent-owner" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Elena Rostova</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Current status</span>
+          <p id="cfg-agent-status" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Active</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="system-prompt-editor" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">System Prompt</label>
+        <textarea id="system-prompt-editor" rows="7" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm p-3 focus:border-accent focus:ring-accent">You are an enterprise PostgreSQL query optimization agent. Always inspect EXPLAIN ANALYZE output before recommending B-tree or GIN indexes. Never propose destructive DDL statements without explicit admin confirmation.</textarea>
+      </div>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;configure-agent-modal&#39;).close()" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button type="button" onclick="document.getElementById(&#39;configure-agent-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Save Changes</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Delete Agent Confirmation Modal -->
+  <dialog id="delete-agent-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-agent-title" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-0 w-full max-w-md backdrop:bg-sidebar/60">
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-sm flex items-center gap-gutter-sm">
+      <span class="w-9 h-9 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">warning</span>
+      </span>
+      <h2 id="delete-agent-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Delete Agent?</h2>
+    </header>
+    <div class="px-gutter-lg pb-gutter-lg">
+      <p id="delete-agent-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Deleting this AI agent is permanent and will terminate all active rental contracts.</p>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;delete-agent-modal&#39;).close()" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button type="button" onclick="document.getElementById(&#39;delete-agent-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg">
+        <span data-design-text-token="label-lg">Delete</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 h-full max-h-full w-72 bg-sidebar text-on-sidebar p-0 backdrop:bg-sidebar/60">
+    <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-sidebar-active">
+      <span id="mobile-nav-title" data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">AgentHub</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-sidebar-muted hover:text-on-sidebar inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+    <nav class="p-gutter-md flex flex-col gap-1">
+      <a href="../dashboard/Dashboard.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Dashboard</a>
+      <a href="../user-management/UserManagement.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">User Management</a>
+      <a href="../agent-management/AgentManagement.html" class="px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg">Agent Management</a>
+      <a href="../skills/Skills.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Skills</a>
+      <a href="../agent-rentals/AgentRentals.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Agent Rentals</a>
+      <a href="../error-logs/ErrorLogs.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Error Logs</a>
+    </nav>
+  </dialog>
+
+  <script>
+    function toggleSkills(listId, btn) {
+      const list = document.getElementById(listId);
+      const isHidden = list.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'expand_more' : 'expand_less';
+    }
+    function toggleAgentMenu(id) {
+      document.querySelectorAll('[id^="agent-menu-"]').forEach(el => { if (el.id !== id) el.classList.add('hidden'); });
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function openConfigureModal(agentName, owner, status, promptText) {
+      document.querySelectorAll('[id^="agent-menu-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('cfg-agent-name').textContent = agentName;
+      document.getElementById('cfg-agent-owner').textContent = owner;
+      document.getElementById('cfg-agent-status').textContent = status;
+      document.getElementById('system-prompt-editor').value = promptText;
+      document.getElementById('configure-agent-modal').showModal();
+    }
+    function openDeleteAgent(agentName) {
+      document.querySelectorAll('[id^="agent-menu-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('delete-agent-body').textContent = 'Deleting ' + agentName + ' is permanent and will terminate all active rental contracts.';
+      document.getElementById('delete-agent-modal').showModal();
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('agenthub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('agenthub_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          const icon = document.getElementById('theme-icon');
+          if (icon) icon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

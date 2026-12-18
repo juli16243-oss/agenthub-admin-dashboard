@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Logs — AgentHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-active': '#1E293B',
+        'accent': '#2563EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#182D63',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#191B23',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#7D2D00',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#0C0E16',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#191B23',
+        'dark-surface-container-low': '#1D1F27',
+        'dark-surface-container': '#282A32',
+        'dark-surface-container-high': '#32343D',
+        'dark-surface-container-highest': '#434655',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#282A32',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#32343D',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#191B23',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar border-r border-sidebar-active" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-sidebar-active">
+        <div class="w-8 h-8 rounded bg-accent text-on-sidebar flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+            <circle cx="9.5" cy="10.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.5" cy="10.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <path d="M9 15h6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">AgentHub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Admin Console</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex-1 p-gutter-md flex flex-col gap-1">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+        </a>
+        <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">group</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">User Management</span>
+        </a>
+        <a href="../agent-management/AgentManagement.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Management</span>
+        </a>
+        <a href="../skills/Skills.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">extension</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Skills</span>
+        </a>
+        <a href="../agent-rentals/AgentRentals.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">handshake</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Rentals</span>
+        </a>
+        <a href="../error-logs/ErrorLogs.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;">error</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Error Logs</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">3</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-md border-t border-sidebar-active">
+        <div class="px-3 py-2 rounded bg-sidebar-active/60 flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">Cluster Health</span>
+          <span class="inline-flex items-center gap-1.5 text-on-sidebar">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">99.98%</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 h-16 px-gutter-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-headline-md">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Error Logs</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light or dark theme" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md">dark_mode</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Alex Mercer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Platform Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Error Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-x-auto lg:overflow-visible">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Timestamp</span></th>
+                <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Agent</span></th>
+                <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Severity</span></th>
+                <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Description</span></th>
+                <th scope="col" class="px-gutter-md py-3 text-right text-light-on-surface-variant dark:text-dark-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 14:22 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">Incident Triage Bot</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-401" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Critical</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">HTTP 429 rate limit exceeded on PagerDuty Webhook skill.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-1&#39;)" aria-label="Actions for ERR-401" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-1" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-401&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-401&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 13:09 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">Contract Redliner</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-402" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Warning</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">OCR fallback triggered for scanned 48-page PDF attachment.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-2&#39;)" aria-label="Actions for ERR-402" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-2" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-402&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-402&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 11:47 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">SQL Query Optimizer</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-403" data-component-id="badge-info" data-component-type="badge" data-component-variant="status" class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Info</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">Read-replica connection pool recycled after 6h idle timeout.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-3&#39;)" aria-label="Actions for ERR-403" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-3" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-403&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-403&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 10:15 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">Research Assistant</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-404" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Critical</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">Sandbox memory limit (2048 MB) exceeded during corpus indexing.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-4&#39;)" aria-label="Actions for ERR-404" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-4" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-404&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-404&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 09:34 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">Incident Triage Bot</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-405" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Warning</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">Webhook HMAC verification retried after 1800ms upstream latency.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-5&#39;)" aria-label="Actions for ERR-405" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-5" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-405&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-405&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-15 08:02 UTC</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-lg" class="font-label text-label-lg">SQL Query Optimizer</span></td>
+                <td class="px-gutter-md py-3.5"><span id="err-badge-ERR-406" data-component-id="badge-info" data-component-type="badge" data-component-variant="status" class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Info</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md">Index Advisor skipped partition table without read-only stats.</span></td>
+                <td class="px-gutter-md py-3.5 text-right relative">
+                  <button type="button" onclick="toggleErrorMenu(&#39;err-menu-6&#39;)" aria-label="Actions for ERR-406" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md">more_vert</span>
+                  </button>
+                  <div id="err-menu-6" class="hidden absolute right-4 top-12 z-30 w-48 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-1 text-left">
+                    <button type="button" onclick="openErrorDetail(&#39;ERR-406&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+                      <span class="material-symbols-outlined text-title-md">visibility</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">View Details</span>
+                    </button>
+                    <button type="button" onclick="markErrorResolved(&#39;ERR-406&#39;)" class="w-full px-3 py-2 rounded text-left flex items-center gap-gutter-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-on-success-container">
+                      <span class="material-symbols-outlined text-title-md">check_circle</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm">Mark as Resolved</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Error Details Modal -->
+  <dialog id="error-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="error-modal-title" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-xl p-0 w-full max-w-xl backdrop:bg-sidebar/60">
+    <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+      <h2 id="error-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Error Details — ERR-401</h2>
+      <button type="button" onclick="document.getElementById(&#39;error-detail-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Timestamp</span>
+          <p id="err-detail-time" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">2026-12-15T14:22:08.412Z</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Agent Name</span>
+          <p id="err-detail-agent" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Incident Triage Bot</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Error Type &amp; Severity</span>
+          <p id="err-detail-type" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">PagerDutySkillException · Critical</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Context &amp; Technical Details</span>
+          <p id="err-detail-context" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">node-us-west-2b · req_9f82a1</p>
+        </div>
+      </div>
+
+      <div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Error Description</span>
+        <p id="err-detail-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface mt-1">HTTP 429 rate limit exceeded on PagerDuty Webhook skill.</p>
+      </div>
+
+      <div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Stack Trace</span>
+        <pre id="err-detail-trace" class="mt-1 p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">Error: PagerDutySkillException (429 Too Many Requests)
+  at WebhookDispatcher.send (/skills/pagerduty/index.js:84:11)
+  at RetryPolicy.execute (/core/retry.js:42:9)
+  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)</pre>
+      </div>
+    </div>
+    <footer class="px-gutter-lg py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex justify-end gap-gutter-sm">
+      <button type="button" onclick="document.getElementById(&#39;error-detail-modal&#39;).close()" class="px-gutter-md py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Close</span>
+      </button>
+      <button type="button" onclick="markActiveErrorResolved()" class="px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Mark as Resolved</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 h-full max-h-full w-72 bg-sidebar text-on-sidebar p-0 backdrop:bg-sidebar/60">
+    <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-sidebar-active">
+      <span id="mobile-nav-title" data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar">AgentHub</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="w-8 h-8 rounded text-sidebar-muted hover:text-on-sidebar inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+    <nav class="p-gutter-md flex flex-col gap-1">
+      <a href="../dashboard/Dashboard.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Dashboard</a>
+      <a href="../user-management/UserManagement.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">User Management</a>
+      <a href="../agent-management/AgentManagement.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Agent Management</a>
+      <a href="../skills/Skills.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Skills</a>
+      <a href="../agent-rentals/AgentRentals.html" class="px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar font-label text-label-lg">Agent Rentals</a>
+      <a href="../error-logs/ErrorLogs.html" class="px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg">Error Logs</a>
+    </nav>
+  </dialog>
+
+  <script>
+    let activeErrorId = 'ERR-401';
+    const ERROR_LOGS = {
+      'ERR-401': {
+        time: '2026-12-15T14:22:08.412Z',
+        agent: 'Incident Triage Bot',
+        type: 'PagerDutySkillException · Critical',
+        context: 'node-us-west-2b · req_9f82a1 · PagerDuty Webhook',
+        desc: 'HTTP 429 rate limit exceeded on PagerDuty Webhook skill.',
+        trace: 'Error: PagerDutySkillException (429 Too Many Requests)\n  at WebhookDispatcher.send (/skills/pagerduty/index.js:84:11)\n  at RetryPolicy.execute (/core/retry.js:42:9)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      },
+      'ERR-402': {
+        time: '2026-12-15T13:09:44.109Z',
+        agent: 'Contract Redliner',
+        type: 'PdfParserFallback · Warning',
+        context: 'node-us-east-1a · req_7c31d4 · Clause Extractor',
+        desc: 'OCR fallback triggered for scanned 48-page PDF attachment.',
+        trace: 'Warning: PdfParserFallback (Embedded text layer missing)\n  at ClauseExtractor.parse (/skills/clause-extractor/pdf.js:112:7)\n  at OcrPipeline.run (/core/ocr.js:65:3)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      },
+      'ERR-403': {
+        time: '2026-12-15T11:47:19.882Z',
+        agent: 'SQL Query Optimizer',
+        type: 'ConnectionPoolRecycled · Info',
+        context: 'node-eu-west-1c · req_5b19e0 · Postgres Explain',
+        desc: 'Read-replica connection pool recycled after 6h idle timeout.',
+        trace: 'Info: ConnectionPoolRecycled (pg_replica_02)\n  at PoolManager.evictIdle (/skills/postgres-explain/pool.js:58:5)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      },
+      'ERR-404': {
+        time: '2026-12-15T10:15:52.301Z',
+        agent: 'Research Assistant',
+        type: 'SandboxOutOfMemory · Critical',
+        context: 'node-us-west-2a · req_4a08c2 · Index Advisor',
+        desc: 'Sandbox memory limit (2048 MB) exceeded during corpus indexing.',
+        trace: 'Error: SandboxOutOfMemory (Heap limit 2048 MB reached)\n  at VectorIndexer.chunkBatch (/skills/index-advisor/batch.js:141:14)\n  at SandboxIsolate.enforceQuota (/core/sandbox.js:97:8)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      },
+      'ERR-405': {
+        time: '2026-12-15T09:34:11.650Z',
+        agent: 'Incident Triage Bot',
+        type: 'UpstreamLatencyWarning · Warning',
+        context: 'node-us-west-2b · req_2d94b7 · PagerDuty Webhook',
+        desc: 'Webhook HMAC verification retried after 1800ms upstream latency.',
+        trace: 'Warning: UpstreamLatencyWarning (1800ms > 1500ms SLA)\n  at HmacSigner.verify (/skills/pagerduty/auth.js:33:12)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      },
+      'ERR-406': {
+        time: '2026-12-15T08:02:05.018Z',
+        agent: 'SQL Query Optimizer',
+        type: 'PartitionStatsNotice · Info',
+        context: 'node-eu-west-1c · req_1e45f9 · Index Advisor',
+        desc: 'Index Advisor skipped partition table without read-only stats.',
+        trace: 'Info: PartitionStatsNotice (events_2025_q4)\n  at IndexAdvisor.inspectTable (/skills/index-advisor/stats.js:76:9)\n  at AgentRuntime.invokeSkill (/core/runtime.js:219:5)'
+      }
+    };
+
+    function toggleErrorMenu(id) {
+      document.querySelectorAll('[id^="err-menu-"]').forEach(el => { if (el.id !== id) el.classList.add('hidden'); });
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function openErrorDetail(id) {
+      document.querySelectorAll('[id^="err-menu-"]').forEach(el => el.classList.add('hidden'));
+      const item = ERROR_LOGS[id];
+      if (!item) return;
+      activeErrorId = id;
+      document.getElementById('error-modal-title').textContent = 'Error Details — ' + id;
+      document.getElementById('err-detail-time').textContent = item.time;
+      document.getElementById('err-detail-agent').textContent = item.agent;
+      document.getElementById('err-detail-type').textContent = item.type;
+      document.getElementById('err-detail-context').textContent = item.context;
+      document.getElementById('err-detail-desc').textContent = item.desc;
+      document.getElementById('err-detail-trace').textContent = item.trace;
+      document.getElementById('error-detail-modal').showModal();
+    }
+
+    function markErrorResolved(id) {
+      document.querySelectorAll('[id^="err-menu-"]').forEach(el => el.classList.add('hidden'));
+      const badge = document.getElementById('err-badge-' + id);
+      if (badge) {
+        badge.textContent = 'Resolved';
+        badge.className = 'inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      }
+    }
+
+    function markActiveErrorResolved() {
+      markErrorResolved(activeErrorId);
+      document.getElementById('error-detail-modal').close();
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('agenthub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('agenthub_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          const icon = document.getElementById('theme-icon');
+          if (icon) icon.textContent = 'light_mode';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

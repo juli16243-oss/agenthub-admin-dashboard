@@ -1,0 +1,1343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgentHub enterprise AI agent administration console.">
+
+    <title>AgentHub | Admin Console</title>
+
+    <!-- Tailwind CSS -->
+    <script>
+        tailwind = {
+            config: {
+                darkMode: 'class'
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AgentHub Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Radio Canada Big', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Wix Madefor Display', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+        }
+    </style>
+</head>
+
+<body class="bg-[#F8FAFC] text-[#191B23] dark:bg-[#11131B] dark:text-[#E1E2ED] antialiased">
+
+    <div class="min-h-screen flex">
+
+        <!-- SIDEBAR -->
+        <aside class="w-64 shrink-0 bg-[#0F172A] text-[#F8FAFC] min-h-screen flex flex-col">
+
+            <!-- Brand -->
+            <div class="h-16 px-6 flex items-center gap-3 border-b border-[#1E293B]">
+
+                <div class="w-8 h-8 rounded bg-[#2563EB] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-xl">smart_toy</span>
+                </div>
+
+                <div>
+                    <p class="font-semibold">AgentHub</p>
+                    <p class="text-xs text-[#94A3B8]">Admin Console</p>
+                </div>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav aria-label="Primary navigation" class="flex-1 p-4 flex flex-col gap-1">
+
+                <a href="#dashboard" aria-current="page"
+                   class="flex items-center gap-3 px-3 py-3 rounded bg-[#1E293B] text-white">
+                    <span class="material-symbols-outlined text-[#2563EB]">dashboard</span>
+                    <span class="text-sm font-semibold">Dashboard</span>
+                </a>
+
+                <a href="#users"
+                   class="flex items-center gap-3 px-3 py-3 rounded text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition-colors">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="text-sm">User Management</span>
+                </a>
+
+                <a href="#agents"
+                   class="flex items-center gap-3 px-3 py-3 rounded text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition-colors">
+                    <span class="material-symbols-outlined">smart_toy</span>
+                    <span class="text-sm">Agent Management</span>
+                </a>
+
+                <a href="#skills"
+                   class="flex items-center gap-3 px-3 py-3 rounded text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition-colors">
+                    <span class="material-symbols-outlined">extension</span>
+                    <span class="text-sm">Skills</span>
+                </a>
+
+                <a href="#rentals"
+                   class="flex items-center gap-3 px-3 py-3 rounded text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition-colors">
+                    <span class="material-symbols-outlined">handshake</span>
+                    <span class="text-sm">Agent Rentals</span>
+                </a>
+
+                <a href="#errors"
+                   class="flex items-center justify-between px-3 py-3 rounded text-[#94A3B8] hover:text-white hover:bg-[#1E293B] transition-colors">
+
+                    <span class="flex items-center gap-3">
+                        <span class="material-symbols-outlined">error</span>
+                        <span class="text-sm">Error Logs</span>
+                    </span>
+
+                    <span class="text-xs px-2 py-1 rounded-full bg-[#BA1A1A] text-white">3</span>
+                </a>
+
+            </nav>
+
+            <!-- Cluster Health -->
+            <div class="p-4 border-t border-[#1E293B]">
+
+                <div class="px-3 py-3 rounded bg-[#1E293B]/60 flex justify-between items-center">
+
+                    <span class="text-xs text-[#94A3B8]">Cluster Health</span>
+
+                    <span class="flex items-center gap-2 text-sm">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        99.98%
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN COLUMN -->
+        <div class="flex-1 min-w-0 flex flex-col">
+
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-20 h-16 px-6 lg:px-8 bg-white dark:bg-[#191B23] border-b border-slate-200 dark:border-[#32343D] flex items-center justify-between">
+
+                <h2 class="text-lg font-semibold">Dashboard</h2>
+
+                <div class="flex items-center gap-4">
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle"
+                        type="button"
+                        aria-label="Toggle light or dark theme"
+                        class="w-10 h-10 rounded border border-slate-200 dark:border-[#32343D] flex items-center justify-center hover:bg-slate-100 dark:hover:bg-[#282A32] transition-colors">
+
+                        <span class="material-symbols-outlined">contrast</span>
+
+                    </button>
+
+                    <!-- Administrator -->
+                    <div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-[#32343D]">
+
+                        <div class="w-9 h-9 rounded-full bg-[#004AC6] text-white flex items-center justify-center text-sm font-semibold">
+                            AM
+                        </div>
+
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-semibold">Alex Mercer</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Platform Admin</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="flex flex-col gap-6">
+
+                    <!-- KPI CARDS -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+                        <!-- Revenue -->
+                        <article class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] p-6 shadow-sm flex flex-col justify-between gap-5">
+
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xs font-semibold text-slate-500 dark:text-[#C3C6D7]">
+                                    Total Revenue (This Month)
+                                </h3>
+
+                                <span class="w-9 h-9 rounded bg-green-100 text-green-800 flex items-center justify-center">
+                                    <span class="material-symbols-outlined">attach_money</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-3xl font-bold tabular-nums">$48,250</p>
+                                <span class="text-xs rounded-full px-2 py-1 bg-green-100 text-green-800">Gross</span>
+                            </div>
+
+                        </article>
+
+                        <!-- Discount Loss -->
+                        <article class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] p-6 shadow-sm flex flex-col justify-between gap-5">
+
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xs font-semibold text-slate-500 dark:text-[#C3C6D7]">
+                                    Discount Loss
+                                </h3>
+
+                                <span class="w-9 h-9 rounded bg-amber-100 text-amber-800 flex items-center justify-center">
+                                    <span class="material-symbols-outlined">sell</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-3xl font-bold tabular-nums">$3,420</p>
+                                <span class="text-xs rounded-full px-2 py-1 bg-amber-100 text-amber-800">Promos</span>
+                            </div>
+
+                        </article>
+
+                        <!-- Active Agents -->
+                        <article class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] p-6 shadow-sm flex flex-col justify-between gap-5">
+
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xs font-semibold text-slate-500 dark:text-[#C3C6D7]">
+                                    Active Agents
+                                </h3>
+
+                                <span class="w-9 h-9 rounded bg-blue-100 text-blue-800 flex items-center justify-center">
+                                    <span class="material-symbols-outlined">smart_toy</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-3xl font-bold tabular-nums">128</p>
+                                <span class="text-xs rounded-full px-2 py-1 bg-blue-100 text-blue-800">Online</span>
+                            </div>
+
+                        </article>
+
+                        <!-- Failing Agents -->
+                        <article class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] p-6 shadow-sm flex flex-col justify-between gap-5">
+
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-xs font-semibold text-slate-500 dark:text-[#C3C6D7]">
+                                    Failing Agents
+                                </h3>
+
+                                <span class="w-9 h-9 rounded bg-red-100 text-red-800 flex items-center justify-center">
+                                    <span class="material-symbols-outlined">warning</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-3xl font-bold tabular-nums">7</p>
+                                <span class="text-xs rounded-full px-2 py-1 bg-red-100 text-red-800">Inspect logs</span>
+                            </div>
+
+                        </article>
+
+<!-- Weekly Activity and Recent Platform Events -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-8">
+
+    <!-- Weekly Activity -->
+    <div class="xl:col-span-2 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-sm">
+
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                    Weekly Activity
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    Platform activity over the last 7 days
+                </p>
+            </div>
+            <span class="text-sm text-slate-500 dark:text-slate-400">
+                This week
+            </span>
+        </div>
+
+        <div class="flex items-end justify-between gap-3 h-56 px-2">
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[64%]"></div>
+                <span class="text-xs text-slate-500">Mon</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[82%]"></div>
+                <span class="text-xs text-slate-500">Tue</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[76%]"></div>
+                <span class="text-xs text-slate-500">Wed</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-600 rounded-t-md h-full"></div>
+                <span class="text-xs text-slate-500">Thu</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[92%]"></div>
+                <span class="text-xs text-slate-500">Fri</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[46%]"></div>
+                <span class="text-xs text-slate-500">Sat</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-end gap-3 h-full flex-1">
+                <div class="w-full bg-blue-500 rounded-t-md h-[53%]"></div>
+                <span class="text-xs text-slate-500">Sun</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Recent Platform Events -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-sm">
+
+        <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-1">
+            Recent Platform Events
+        </h3>
+
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+            Latest system activity
+        </p>
+
+        <div class="space-y-5">
+
+            <div class="border-b border-slate-100 dark:border-slate-700 pb-4">
+                <div class="flex justify-between items-start gap-2">
+                    <p class="text-sm font-medium text-slate-900 dark:text-white">
+                        New Enterprise contract activated
+                    </p>
+                    <span class="text-xs text-slate-400 whitespace-nowrap">14:18</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                    Northstar Logistics · SQL Query Optimizer
+                </p>
+                <span class="inline-block mt-2 text-xs font-medium text-green-700 bg-green-100 dark:bg-green-900/30 dark:text-green-400 px-2 py-1 rounded-full">
+                    Completed
+                </span>
+            </div>
+
+            <div class="border-b border-slate-100 dark:border-slate-700 pb-4">
+                <div class="flex justify-between items-start gap-2">
+                    <p class="text-sm font-medium text-slate-900 dark:text-white">
+                        System prompt updated
+                    </p>
+                    <span class="text-xs text-slate-400 whitespace-nowrap">13:42</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                    Elena Rostova · Contract Redliner
+                </p>
+                <span class="inline-block mt-2 text-xs font-medium text-blue-700 bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 px-2 py-1 rounded-full">
+                    Updated
+                </span>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-start gap-2">
+                    <p class="text-sm font-medium text-slate-900 dark:text-white">
+                        Rate limit threshold exceeded
+                    </p>
+                    <span class="text-xs text-slate-400 whitespace-nowrap">12:55</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                    Webhook skill · Incident Triage Bot
+                </p>
+                <span class="inline-block mt-2 text-xs font-medium text-red-700 bg-red-100 dark:bg-red-900/30 dark:text-red-400 px-2 py-1 rounded-full">
+                    Critical
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+                    </div>
+
+                    <!-- WEEKLY ACTIVITY -->
+                    <section class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] p-6 shadow-sm">
+
+                        <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+
+                            <div>
+                                <h3 class="text-lg font-semibold">Weekly Rental & Invocation Activity</h3>
+
+                                <p class="text-sm text-slate-500 dark:text-[#C3C6D7] mt-1">
+                                    Daily agent invocations across active enterprise contracts (Dec 9 – Dec 15, 2026)
+                                </p>
+                            </div>
+
+                            <span class="flex items-center gap-2 text-xs text-slate-500 dark:text-[#C3C6D7]">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                                Invocations
+                            </span>
+
+                        </div>
+
+                        <div class="rounded-lg bg-slate-50 dark:bg-[#1D1F27] border border-slate-200 dark:border-[#32343D] p-6">
+
+                            <div class="grid grid-cols-7 gap-4 items-end h-56">
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">41.2k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/80 h-28"></div>
+                                    <span class="text-xs text-slate-500">Mon</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">52.8k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/85 h-36"></div>
+                                    <span class="text-xs text-slate-500">Tue</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">48.6k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/85 h-32"></div>
+                                    <span class="text-xs text-slate-500">Wed</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">64.1k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600 h-44"></div>
+                                    <span class="text-xs text-slate-500">Thu</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">58.9k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/90 h-40"></div>
+                                    <span class="text-xs text-slate-500">Fri</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">29.4k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/60 h-20"></div>
+                                    <span class="text-xs text-slate-500">Sat</span>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-end gap-3 h-full">
+                                    <span class="text-xs text-slate-500">33.7k</span>
+                                    <div class="w-full max-w-12 rounded-t bg-blue-600/70 h-24"></div>
+                                    <span class="text-xs text-slate-500">Sun</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RECENT PLATFORM EVENTS -->
+                    <section class="flex flex-col gap-4">
+
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold">Recent Platform Events</h3>
+                            <a href="#rentals" class="text-sm text-blue-700 dark:text-blue-400 hover:underline">
+                                View all rentals
+                            </a>
+                        </div>
+
+                        <div class="rounded-xl bg-white dark:bg-[#191B23] border border-slate-200 dark:border-[#32343D] shadow-sm overflow-x-auto">
+
+                            <table class="w-full text-left border-collapse">
+
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-[#32343D] bg-slate-50 dark:bg-[#1D1F27]">
+                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500">Event</th>
+                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500">Agent</th>
+                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500">Status</th>
+                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 text-right">Timestamp</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody class="divide-y divide-slate-200 dark:divide-[#32343D]">
+
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                                        <td class="px-6 py-4 text-sm">
+                                            New Enterprise contract activated for Northstar Logistics
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">SQL Query Optimizer</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-3 py-1 rounded-full text-xs bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-xs text-right font-mono text-slate-500">14:18 UTC</td>
+                                    </tr>
+
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                                        <td class="px-6 py-4 text-sm">
+                                            System prompt updated by Elena Rostova
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">Contract Redliner</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-800">Updated</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-xs text-right font-mono text-slate-500">13:42 UTC</td>
+                                    </tr>
+
+                                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                                        <td class="px-6 py-4 text-sm">
+                                            Rate limit threshold exceeded on webhook skill
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">Incident Triage Bot</td>
+                                        <td class="px-6 py-4">
+                                            <span class="px-3 py-1 rounded-full text-xs bg-red-100 text-red-800">Critical</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-xs text-right font-mono text-slate-500">12:55 UTC</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+                <!-- OTHER SECTIONS -->
+                
+<section id="users" class="hidden space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">
+                User Management
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Manage registered platform users
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Total Users</p>
+            <p id="total-users" class="text-2xl font-semibold text-slate-900 dark:text-white">
+                5
+            </p>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-visible">
+
+        <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                Registered Users
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Overview of all customer accounts
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 dark:bg-[#1D1F27]">
+                    <tr>
+                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Name</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Email</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Plan</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase">Status</th>
+                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="users-table-body" class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    <!-- Sarah Mitchell -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Sarah Mitchell</td>
+                        <td class="px-6 py-5 text-sm text-slate-500 dark:text-slate-400">sarah@company.com</td>
+                        <td class="px-6 py-5 text-sm text-slate-700 dark:text-slate-300">Enterprise</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-user-menu="sarah" aria-label="Actions for Sarah Mitchell" class="user-menu-button p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-user-dropdown="sarah" class="user-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-left">
+                                    <button type="button" data-user-action="view" data-user-id="sarah" class="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-user-action="delete" data-user-id="sarah" class="block w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- James Wilson -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">James Wilson</td>
+                        <td class="px-6 py-5 text-sm text-slate-500 dark:text-slate-400">james@business.com</td>
+                        <td class="px-6 py-5 text-sm text-slate-700 dark:text-slate-300">Pro</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-user-menu="james" aria-label="Actions for James Wilson" class="user-menu-button p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-user-dropdown="james" class="user-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-left">
+                                    <button type="button" data-user-action="view" data-user-id="james" class="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-user-action="delete" data-user-id="james" class="block w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Emily Carter -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Emily Carter</td>
+                        <td class="px-6 py-5 text-sm text-slate-500 dark:text-slate-400">emily@startup.com</td>
+                        <td class="px-6 py-5 text-sm text-slate-700 dark:text-slate-300">Starter</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">Pending</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-user-menu="emily" aria-label="Actions for Emily Carter" class="user-menu-button p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-user-dropdown="emily" class="user-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-left">
+                                    <button type="button" data-user-action="view" data-user-id="emily" class="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-user-action="delete" data-user-id="emily" class="block w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Michael Brown -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Michael Brown</td>
+                        <td class="px-6 py-5 text-sm text-slate-500 dark:text-slate-400">michael@agency.com</td>
+                        <td class="px-6 py-5 text-sm text-slate-700 dark:text-slate-300">Enterprise</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-user-menu="michael" aria-label="Actions for Michael Brown" class="user-menu-button p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-user-dropdown="michael" class="user-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-left">
+                                    <button type="button" data-user-action="view" data-user-id="michael" class="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-user-action="delete" data-user-id="michael" class="block w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Olivia Davis -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Olivia Davis</td>
+                        <td class="px-6 py-5 text-sm text-slate-500 dark:text-slate-400">olivia@company.com</td>
+                        <td class="px-6 py-5 text-sm text-slate-700 dark:text-slate-300">Pro</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Suspended</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-user-menu="olivia" aria-label="Actions for Olivia Davis" class="user-menu-button p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-user-dropdown="olivia" class="user-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg text-left">
+                                    <button type="button" data-user-action="view" data-user-id="olivia" class="block w-full px-4 py-3 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-user-action="delete" data-user-id="olivia" class="block w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+                
+<section id="agents" class="hidden space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-semibold text-slate-900 dark:text-white">
+                Agent Management
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Monitor and configure deployed AI agents
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3 shadow-sm">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Total Agents</p>
+            <p id="total-agents" class="text-2xl font-semibold text-slate-900 dark:text-white">4</p>
+        </div>
+    </div>
+
+    <!-- Agents List -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-visible">
+
+        <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                Registered AI Agents
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Review agent performance and enabled capabilities
+            </p>
+        </div>
+
+        <div id="agents-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+
+            <!-- Sales Assistant -->
+            <article class="p-6 hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 flex items-center justify-center text-xl">
+                            <span class="material-symbols-outlined">smart_toy</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 dark:text-white">Sales Assistant</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Owner: Sarah Mitchell</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+
+                        <button type="button" data-agent-skills="sales" aria-expanded="false" class="text-sm text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                            View Skills
+                        </button>
+
+                        <div class="relative">
+                            <button type="button" data-agent-menu="sales" aria-label="Sales Assistant actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                            <div data-agent-dropdown="sales" class="agent-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                <button type="button" data-agent-action="configure" data-agent-id="sales" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">Configure</button>
+                                <button type="button" data-agent-action="delete" data-agent-id="sales" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-agent-skills-panel="sales" class="mt-5 pl-16 max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+                    <p class="text-xs font-semibold text-slate-500 uppercase mb-3">Enabled Skills</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-sm">Web Browsing</span>
+                        <span class="px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-sm">CRM Integration</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Research Agent -->
+            <article class="p-6 hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 flex items-center justify-center text-xl">
+                            <span class="material-symbols-outlined">travel_explore</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 dark:text-white">Research Agent</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Owner: James Wilson</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+
+                        <button type="button" data-agent-skills="research" aria-expanded="false" class="text-sm text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                            View Skills
+                        </button>
+
+                        <div class="relative">
+                            <button type="button" data-agent-menu="research" aria-label="Research Agent actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                            <div data-agent-dropdown="research" class="agent-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                <button type="button" data-agent-action="configure" data-agent-id="research" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">Configure</button>
+                                <button type="button" data-agent-action="delete" data-agent-id="research" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<div data-agent-skills-panel="research" class="mt-5 pl-16 max-h-0 overflow-hidden opacity-0 transition-all duration-300">                    <p class="text-xs font-semibold text-slate-500 uppercase mb-3">Enabled Skills</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 text-sm">Web Browsing</span>
+                        <span class="px-3 py-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 text-sm">Document Reading</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Calendar Manager -->
+            <article class="p-6 hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 flex items-center justify-center text-xl">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 dark:text-white">Calendar Manager</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Owner: Emily Carter</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300">Inactive</span>
+
+                        <button type="button" data-agent-skills="calendar" aria-expanded="false" class="text-sm text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                            View Skills
+                        </button>
+
+                        <div class="relative">
+                            <button type="button" data-agent-menu="calendar" aria-label="Calendar Manager actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                            <div data-agent-dropdown="calendar" class="agent-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                <button type="button" data-agent-action="configure" data-agent-id="calendar" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">Configure</button>
+                                <button type="button" data-agent-action="delete" data-agent-id="calendar" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-agent-skills-panel="calendar" class="mt-5 pl-16 max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+                    <p class="text-xs font-semibold text-slate-500 uppercase mb-3">Enabled Skills</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 text-sm">Calendar Management</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Support Assistant -->
+            <article class="p-6 hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 flex items-center justify-center text-xl">
+                            <span class="material-symbols-outlined">support_agent</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 dark:text-white">Support Assistant</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Owner: Michael Brown</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">Failing</span>
+
+                        <button type="button" data-agent-skills="support" aria-expanded="false" class="text-sm text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                            View Skills
+                        </button>
+
+                        <div class="relative">
+                            <button type="button" data-agent-menu="support" aria-label="Support Assistant actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                            <div data-agent-dropdown="support" class="agent-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                <button type="button" data-agent-action="configure" data-agent-id="support" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">Configure</button>
+                                <button type="button" data-agent-action="delete" data-agent-id="support" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-agent-skills-panel="support" class="mt-5 pl-16 max-h-0 overflow-hidden opacity-0 transition-all duration-300">
+                    <p class="text-xs font-semibold text-slate-500 uppercase mb-3">Enabled Skills</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm">Document Reading</span>
+                        <span class="px-3 py-2 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm">CRM Integration</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+                
+<section id="skills" class="hidden space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                Skills
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Explore and manage available AI agent capabilities
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Available Skills</p>
+            <p id="total-skills" class="text-2xl font-bold text-slate-900 dark:text-white">4</p>
+        </div>
+    </div>
+
+    <!-- Skills Explanation -->
+    <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/20 p-6">
+        <div class="flex items-start gap-4">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+                <span class="material-symbols-outlined">extension</span>
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-slate-900 dark:text-white mb-1">
+                    What are Skills?
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Skills are reusable capabilities that extend what an AI agent can do.
+                    They allow agents to perform specific tasks such as browsing websites,
+                    reading documents, managing calendars, and connecting with CRM systems.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Catalog -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm">
+
+        <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                Skills Catalog
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Manage the capabilities available to your AI agents
+            </p>
+        </div>
+
+        <div id="skills-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+
+            <!-- Web Browsing -->
+            <article class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined">language</span>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Web Browsing</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Retrieve information and research content from websites.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-6">
+                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                        <span class="font-semibold text-slate-900 dark:text-white">2</span> agents enabled
+                    </div>
+                    <div class="relative">
+                        <button type="button" data-skill-menu="web" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                        <div data-skill-dropdown="web" class="skill-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                            <button type="button" data-skill-action="view" data-skill-id="web" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                            <button type="button" data-skill-action="delete" data-skill-id="web" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CRM Integration -->
+            <article class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined">hub</span>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 dark:text-white">CRM Integration</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Connect agents with customer relationship management systems.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-6">
+                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                        <span class="font-semibold text-slate-900 dark:text-white">2</span> agents enabled
+                    </div>
+                    <div class="relative">
+                        <button type="button" data-skill-menu="crm" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                        <div data-skill-dropdown="crm" class="skill-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                            <button type="button" data-skill-action="view" data-skill-id="crm" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                            <button type="button" data-skill-action="delete" data-skill-id="crm" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Document Reading -->
+            <article class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Document Reading</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Read, extract, and summarize information from documents.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-6">
+                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                        <span class="font-semibold text-slate-900 dark:text-white">2</span> agents enabled
+                    </div>
+                    <div class="relative">
+                        <button type="button" data-skill-menu="documents" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                        <div data-skill-dropdown="documents" class="skill-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                            <button type="button" data-skill-action="view" data-skill-id="documents" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                            <button type="button" data-skill-action="delete" data-skill-id="documents" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Calendar Management -->
+            <article class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined">calendar_month</span>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 dark:text-white">Calendar Management</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Organize schedules, appointments, and calendar events.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-6">
+                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                        <span class="font-semibold text-slate-900 dark:text-white">1</span> agent enabled
+                    </div>
+                    <div class="relative">
+                        <button type="button" data-skill-menu="calendar" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                        <div data-skill-dropdown="calendar" class="skill-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                            <button type="button" data-skill-action="view" data-skill-id="calendar" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                            <button type="button" data-skill-action="delete" data-skill-id="calendar" class="block w-full px-4 py-3 text-sm text-left text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+                
+<section id="rentals" class="hidden space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                Agent Rentals
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Monitor active and completed agent rental contracts
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Total Contracts</p>
+            <p id="total-rentals" class="text-2xl font-bold text-slate-900 dark:text-white">4</p>
+        </div>
+    </div>
+
+    <!-- Contracts Table -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-visible">
+
+        <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                Rental Contracts
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Review customer subscriptions and contract details
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 dark:bg-[#1D1F27] text-xs uppercase text-slate-500 dark:text-slate-400">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Client</th>
+                        <th class="px-6 py-4 font-semibold">Agent</th>
+                        <th class="px-6 py-4 font-semibold">Skills</th>
+                        <th class="px-6 py-4 font-semibold">Start Date</th>
+                        <th class="px-6 py-4 font-semibold">End Date</th>
+                        <th class="px-6 py-4 font-semibold">Amount Paid</th>
+                        <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rentals-table-body" class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    <!-- Contract 1 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Sarah Mitchell</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Sales Assistant</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Web Browsing, CRM Integration</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 01, 2026</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 31, 2026</td>
+                        <td class="px-6 py-5 font-semibold text-slate-900 dark:text-white">$1,200</td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-rental-menu="rental-001" aria-label="Sarah Mitchell contract actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-rental-dropdown="rental-001" class="rental-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-rental-action="view" data-rental-id="rental-001" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Contract 2 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">James Wilson</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Research Agent</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Web Browsing, Document Reading</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Nov 15, 2026</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 15, 2026</td>
+                        <td class="px-6 py-5 font-semibold text-slate-900 dark:text-white">$950</td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-rental-menu="rental-002" aria-label="James Wilson contract actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-rental-dropdown="rental-002" class="rental-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-rental-action="view" data-rental-id="rental-002" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Contract 3 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Emily Carter</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Calendar Manager</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Calendar Management</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 01, 2026</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 31, 2026</td>
+                        <td class="px-6 py-5 font-semibold text-slate-900 dark:text-white">$650</td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-rental-menu="rental-003" aria-label="Emily Carter contract actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-rental-dropdown="rental-003" class="rental-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-rental-action="view" data-rental-id="rental-003" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Contract 4 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Michael Brown</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Support Assistant</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Document Reading, CRM Integration</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Nov 20, 2026</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Dec 20, 2026</td>
+                        <td class="px-6 py-5 font-semibold text-slate-900 dark:text-white">$1,500</td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-rental-menu="rental-004" aria-label="Michael Brown contract actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-rental-dropdown="rental-004" class="rental-dropdown hidden absolute right-0 top-full z-20 w-40 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-rental-action="view" data-rental-id="rental-004" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+                
+<section id="errors" class="hidden space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                Error Logs
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Monitor and investigate AI agent execution errors
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-3">
+            <p class="text-xs text-slate-500 dark:text-slate-400">Total Recorded Errors</p>
+            <p id="total-errors" class="text-2xl font-bold text-slate-900 dark:text-white">6</p>
+        </div>
+    </div>
+
+    <!-- Error Logs Table -->
+    <div class="bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm">
+
+        <div class="p-6 border-b border-slate-200 dark:border-slate-700">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                Recent Error Activity
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Review execution failures and their severity
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 dark:bg-[#1D1F27] text-xs uppercase text-slate-500 dark:text-slate-400">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">Timestamp</th>
+                        <th class="px-6 py-4 font-semibold">Agent</th>
+                        <th class="px-6 py-4 font-semibold">Error Type</th>
+                        <th class="px-6 py-4 font-semibold">Description</th>
+                        <th class="px-6 py-4 font-semibold">Severity</th>
+                        <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="errors-table-body" class="divide-y divide-slate-100 dark:divide-slate-700">
+
+                    <!-- Error 1 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 18, 2026 09:42 AM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Sales Assistant</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">API Error</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">External CRM request failed.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">Critical</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-001" aria-label="Error 001 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-001" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-001" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-001" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Error 2 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 18, 2026 08:15 AM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Research Agent</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Timeout</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Research task exceeded the time limit.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">Warning</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-002" aria-label="Error 002 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-002" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-002" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-002" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Error 3 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 17, 2026 04:30 PM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Support Assistant</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Authentication Error</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">CRM authentication token expired.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300">Critical</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-003" aria-label="Error 003 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-003" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-003" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-003" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Error 4 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 17, 2026 02:10 PM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Calendar Manager</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Configuration Error</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Calendar integration settings are incomplete.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">Warning</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-004" aria-label="Error 004 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-004" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-004" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-004" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Error 5 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 16, 2026 11:05 AM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Research Agent</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">Execution Error</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Document extraction process failed.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">Informational</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-005" aria-label="Error 005 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-005" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-005" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-005" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Error 6 -->
+                    <tr class="hover:bg-slate-50 dark:hover:bg-[#1D1F27]">
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400 whitespace-nowrap">Dec 15, 2026 09:20 AM</td>
+                        <td class="px-6 py-5 font-medium text-slate-900 dark:text-white">Sales Assistant</td>
+                        <td class="px-6 py-5 text-slate-700 dark:text-slate-300">API Error</td>
+                        <td class="px-6 py-5 text-slate-600 dark:text-slate-400">Product data service returned an invalid response.</td>
+                        <td class="px-6 py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">Warning</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div class="relative inline-block">
+                                <button type="button" data-error-menu="error-006" aria-label="Error 006 actions" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">⋮</button>
+                                <div data-error-dropdown="error-006" class="error-dropdown hidden absolute right-0 top-full z-20 w-44 bg-white dark:bg-[#191B23] border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg">
+                                    <button type="button" data-error-action="view" data-error-id="error-006" class="block w-full px-4 py-3 text-sm text-left text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700">View Details</button>
+                                    <button type="button" data-error-action="resolve" data-error-id="error-006" class="block w-full px-4 py-3 text-sm text-left text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20">Mark as Resolved</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="assets/js/app.js"></script>
+
+</body>
+</html>
